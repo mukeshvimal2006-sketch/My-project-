@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>s.mugesh - Portfolio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #1F252E;
+      color: #fff;
+    }
+
+    /* NAVBAR */
+    header {
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #111;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo a {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #00E8F8;
+      text-decoration: none;
+    }
+    nav a {
+      margin-left: 1.2rem;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+    }
+    nav a.active, nav a:hover {
+      color: #00E8F8;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 3rem 8%;
+    }
+    section h2 {
+      text-align: center;
+      color: #00E8F8;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+
+    /* SKILLS */
+    .skills .skill {
+      margin-bottom: 1.5rem;
+    }
+    .skill-name {
+      font-weight: 600;
+      margin-bottom: .4rem;
+    }
+    .progress {
+      background: #2a2f38;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 12px;
+      background: linear-gradient(90deg, #00E8F8, #0072ff);
+      width: 0;
+      animation: load 2s forwards;
+    }
+    @keyframes load {
+      from { width: 0; }
+      to { width: var(--w); }
+    }
+
+    /* PROJECTS */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .project {
+      background: #2a2f38;
+      padding: 1.5rem;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+    .project:hover {
+      transform: translateY(-5px);
+    }
+    .project h3 {
+      color: #00E8F8;
+      margin-bottom: .7rem;
+    }
+
+    /* CONTACT */
+    .contact {
+      max-width: 600px;
+      margin: auto;
+      text-align: center;
+    }
+    .contact p {
+      margin-bottom: 1rem;
+    }
+    form {
+      display: grid;
+      gap: 1rem;
+    }
+    input, textarea {
+      padding: .9rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+    }
+    button {
+      background: linear-gradient(90deg, #00E8F8, #0072ff);
+      border: none;
+      padding: .9rem;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      opacity: 0.85;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #111;
+      margin-top: 2rem;
+      font-size: .9rem;
+      color: #bbb;
+    }
+
+    @media(max-width:768px) {
+      nav a { margin-left: .7rem; font-size: .9rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header>
+    <div class="logo"><a href="#">s.mugesh</a></div>
+    <nav>
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill">
+        <div class="skill-name">HTML</div>
+        <div class="progress"><div class="progress-bar" style="--w:90%"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-name">CSS</div>
+        <div class="progress"><div class="progress-bar" style="--w:85%"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-name">JavaScript</div>
+        <div class="progress"><div class="progress-bar" style="--w:70%"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-name">Responsive Design</div>
+        <div class="progress"><div class="progress-bar" style="--w:80%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project">
+        <h3>Portfolio Website</h3>
+        <p>Designed a colorful personal portfolio showcasing resume-based details.</p>
+      </div>
+      <div class="project">
+        <h3>Blog Layout</h3>
+        <p>Built a responsive blog website using CSS Grid and Flexbox.</p>
+      </div>
+      <div class="project">
+        <h3>Calculator App</h3>
+        <p>Developed a simple calculator using HTML, CSS, and JavaScript.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <div class="contact">
+      <p>Email: <a href="mailto:mukeshvimal2006@gmail.com">mukeshvimal2006@gmail.com</a></p>
+      <form onsubmit="event.preventDefault(); alert('Message sent! (Demo)')">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 s.mugesh | Digital Portfolio
+  </footer>
+</body>
+</html>
